@@ -984,7 +984,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 820px;
+      max-width: 900px;
       background: var(--surface);
       border-radius: 22px;
       overflow: hidden;
@@ -1286,6 +1286,187 @@
       background: linear-gradient(135deg, #0b1120 0%, #171c36 55%, #1e1b4b 100%) !important;
     }
 
+
+    /* === Rich Job Details Modal & PDF Controls === */
+    .det-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .det-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .det-box small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .det-box strong {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .det-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .det-tbl th, .det-tbl td {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .det-tbl tr:last-child th, .det-tbl tr:last-child td { border-bottom: none; }
+    .det-tbl th {
+      width: 34%;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+    }
+    .det-sec {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+    }
+    .det-sec h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .det-sec ul, .det-sec ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .det-acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 6px;
+    }
+    .pdf-wait {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px dashed #f59e0b;
+    }
+    .n-btn-det {
+      flex: 1;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--c-grad);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .n-btn-det:hover { filter: brightness(1.07); }
+    .n-pdf-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--c-soft);
+      color: var(--c-acc);
+      border: 1px solid rgba(30, 58, 138, 0.14);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .n-pdf-btn:hover { filter: brightness(0.96); }
+    .n-advt {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .n-hl-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .n-hl-row div strong { display: block; color: var(--text); font-size: 0.84rem; }
+    .n-hl-row div span { color: var(--muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+    @media (max-width: 640px) {
+      .det-meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .det-tbl th { width: 40%; }
+    }
+
+
+    .pdf-list-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pdf-list-box h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #15803d;
+      margin: 0;
+    }
+    .pdf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 11px;
+      padding: 10px 13px;
+    }
+    .pdf-row-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .pdf-row-title small {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .pdf-row-acts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
   </style>
 </head>
 <body>
@@ -1347,8 +1528,8 @@
         </div>
         <div class="stats-grid">
           <div class="stat-box">
-            <strong id="stNotices">Live</strong>
-            <span class="bn">চাকরি ও পরীক্ষার খবর</span>
+            <strong id="stNotices">09</strong>
+            <span class="bn">লাইভ চাকরি (১২টি PDF)</span>
           </div>
           <div class="stat-box">
             <strong>10</strong>
@@ -1450,6 +1631,7 @@
         <button type="button" class="gpill" data-sec="Central">Central Govt (SSC / UPSC)</button>
         <button type="button" class="gpill" data-sec="Teaching">Teaching / TET</button>
         <button type="button" class="gpill" data-sec="Railway & Bank">Railway &amp; Banking</button>
+        <button type="button" class="gpill" data-sec="Health">Health / NHM</button>
       </div>
     </div>
   </div>
@@ -1695,24 +1877,326 @@
       try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
     }
 
+    function driveUrls(raw) {
+      var s = String(raw || "").trim();
+      if (!s) return null;
+      var m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      var id = m ? m[1] : (/^[a-zA-Z0-9_-]{20,}$/.test(s) ? s : "");
+      if (id) {
+        return {
+          preview: "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view?usp=drivesdk",
+          download: "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(id)
+        };
+      }
+      return { preview: s, download: s };
+    }
+
     /* ============================================================
-       NOTUN CHAKRI / EXAM NEWS ADD KORAR JAYGA (JOB_NOTICES LIST)
-       Notun kono sarkari job / admit card / result add korte
-       nicher format-e object bosaben:
-       {
-         title: "WBPSC Clerkship Recruitment 2027",
-         org: "West Bengal Public Service Commission",
-         type: "job",                 // "job", "admit", "result", or "syllabus"
-         sector: "WB Govt",           // "WB Govt", "Central", "Teaching", "Railway & Bank"
-         lastDate: "Last Date: 25 Jan 2027",
-         qualification: "Madhyamik Pass",
-         vacancies: "Check Notice",
-         desc: "পশ্চিমবঙ্গ সরকারের বিভিন্ন দপ্তরে ক্লার্ক পদে নিয়োগের বিজ্ঞপ্তি।",
-         applyUrl: "https://psc.wb.gov.in",
-         noticeUrl: "https://psc.wb.gov.in"
-       }
+       VERIFIED LIVE GOVT JOB & EXAM NOTIFICATIONS WITH DRIVE PDFs
+       (All 12 PDFs synced from Google Drive "JOBS & NEWS" folder)
     ============================================================ */
-    var JOB_NOTICES = [];
+    var JOB_NOTICES = [
+      {
+        id: "wbp-constable-2027",
+        title: "WB Police Constable & Lady Constable Recruitment 2027 (11,056 Posts)",
+        bnTitle: "পশ্চিমবঙ্গ পুলিশ কনস্টেবল ও লেডি কনস্টেবল নিয়োগ ২০২৭ (১১,০৫৬ পদ)",
+        org: "West Bengal Police Recruitment Board (WBPRB)",
+        advt: "Notice No. WBPRB/NOTICE-2026/38, 39 & 41",
+        type: "job",
+        sector: "WB Govt",
+        vacancies: "11,056 Posts (9,281 Constable + 1,775 Women SPRF)",
+        qualification: "Madhyamik (10th Pass) + Bengali",
+        ageLimit: "18–35 Years (as on 01.01.2026)",
+        startDate: "15 Jan 2027",
+        lastDate: "15 Feb 2027",
+        fee: "As per WBPRB Information to Applicants",
+        salary: "WB Govt Constable Pay Scale",
+        selection: "Written Examination → PMT & PET → Interview",
+        desc: "পশ্চিমবঙ্গ পুলিশে ৯,২৮১ জন কনস্টেবল (পুরুষ, মহিলা ও তৃতীয় লিঙ্গ) এবং ১,৭৭৫ জন মহিলা কনস্টেবল (Women SPRF ও মহিলা থানা) নিয়োগ — ৩টি অফিসিয়াল নোটিশ PDF যুক্ত করা হয়েছে।",
+        eligibilityPoints: [
+          "মাধ্যমিক (Class 10) বা সমতুল্য পরীক্ষায় উত্তীর্ণ এবং বাংলা পড়তে, লিখতে ও বলতে জানতে হবে (দার্জিলিং ও কালিম্পং পার্বত্য মহকুমা ব্যতীত)।",
+          "বয়সসীমা (০১.০১.২০২৬ অনুযায়ী): ১৮–৩৫ বছর (SC/ST +৫ বছর, OBC +৩ বছর, HG/NVF +৫ বছর, Transgender +৩ বছর)।",
+          "শূন্যপদ বিভাজন (কনস্টেবল ৯,২৮১): UR 5,118 | EWS 952 | SC 2,055 | ST 530 | OBC 626; মহিলা SPRF (১,৭৭৫): UR 976 | EWS 177 | SC 391 | ST 107 | OBC 124।",
+          "উচ্চতা (PMT): পুরুষ ১৬৭ সেমি / ৫৭ কেজি (গোর্খা/রাজবংশী/ST ১৬০ সেমি / ৫৩ কেজি); মহিলা ১৫৭ সেমি / ৪৮ কেজি (গোর্খা/রাজবংশী/ST ১৫০ সেমি / ৪৪ কেজি)।",
+          "দৌড় ও লং জাম্প (PET): পুরুষ ৩,২০০ মি. ১৫ মিনিটে + ১৩ ফুট লং জাম্প; মহিলা ১,৬০০ মি. ৮ মিনিটে + ৯ ফুট লং জাম্প; তৃতীয় লিঙ্গ ১,৬০০ মি. ৭ মি. ৩০ সে. + ১১ ফুট।"
+        ],
+        howToApply: [
+          "১৫ জানুয়ারি ২০২৭ (00:01 hrs) থেকে ১৫ ফেব্রুয়ারি ২০২৭ (23:59 hrs)-এর মধ্যে prb.wb.gov.in ওয়েবসাইটে আবেদন করুন।",
+          "OBC প্রার্থীদের ০১.০৪.২০২৬ বা তার পরে ইস্যু/রিনিউ করা সার্টিফিকেট (পুরোনো OBC-A/OBC-B চলবে না) এবং EWS প্রার্থীদের ২০২৬-২৭ Annexure-C আপলোড করতে হবে।",
+          "ফর্ম সাবমিট করার পর ব্যক্তিগত তথ্য বা ক্যাটাগরি পরিবর্তনের সুযোগ নেই, তাই ভালো করে যাচাই করে সাবমিট করুন।"
+        ],
+        applyUrl: "https://prb.wb.gov.in",
+        pdfs: [
+          { label: "Notice 41 — Vacancy, PMT & PET Details (31.12.2026)", size: "258 KB", id: "1Dh0TVP4RLpUZEN0VKGmZfzHQziYhpCXB" },
+          { label: "Notice 38 — Constable Recruitment 2026 (9,281 Posts)", size: "216 KB", id: "1JwnzEOBQ6DrxTg4NKqKEM5rVZx-TMUnX" },
+          { label: "Notice 39 — Women SPRF & Police Station (1,775 Posts)", size: "216 KB", id: "162HEJpyeXf8mHXKbDRHkjjDQh5vlNW9R" }
+        ]
+      },
+      {
+        id: "rrb-group-d-2027",
+        title: "Railway RRB Group D (Level-1) Recruitment 2027 (35,600 Posts)",
+        bnTitle: "ভারতীয় রেলে ৩৫,৬০০টি গ্রুপ-ডি (Level-1) শূন্যপদে নিয়োগ ২০২৭",
+        org: "Railway Recruitment Boards (RRBs), Ministry of Railways",
+        advt: "No. RRB/CDG/Advt./CEN-10/2026 (Dated 30.12.2026)",
+        type: "job",
+        sector: "Railway & Bank",
+        vacancies: "35,600 Posts (Approx, All RRBs)",
+        qualification: "As per Detailed CEN No. 10/2026",
+        ageLimit: "As per Detailed CEN (Cut-off: 01.01.2027)",
+        startDate: "05 Jan 2027 (Tentative)",
+        lastDate: "03 Feb 2027 (23:59 hrs)",
+        fee: "As per Detailed CEN No. 10/2026",
+        salary: "₹18,000 Initial Pay (Level-1, 7th CPC) + Allowances",
+        selection: "CBT → PET → Document Verification → Medical",
+        desc: "ভারতীয় রেলের লেভেল-১ (গ্রুপ-ডি) পদে প্রায় ৩৫,৬০০ শূন্যপদে নিয়োগের ইন্ডিকেটিভ নোটিশ প্রকাশিত — আধার ভেরিফিকেশন সংক্রান্ত জরুরি নির্দেশিকাসহ অফিশিয়াল PDF।",
+        eligibilityPoints: [
+          "প্রাথমিক বেতন: ₹১৮,০০০ (7th CPC Pay Matrix Level-1) এবং অন্যান্য সরকারি ভাতা।",
+          "অনলাইন আবেদন শুরু (সম্ভাব্য): ৫ জানুয়ারি ২০২৭ এবং শেষ তারিখ (সম্ভাব্য): ৩ ফেব্রুয়ারি ২০২৭ (রাত ১১:৫৯)।",
+          "বয়সের কাট-অফ তারিখ: ০১.০১.২০২৭ (বিস্তারিত যোগ্যতা ও বয়সসীমা বিস্তারিত CEN 10/2026 বিজ্ঞপ্তিতে থাকবে)।",
+          "আধার জরুরি নির্দেশিকা: আবেদনের আগে আধার কার্ডের নাম ও জন্মতারিখ মাধ্যমিক সার্টিফিকেটের সাথে ১০০% মিলিয়ে এবং নতুন ছবি ও বায়োমেট্রিক আপডেট করে রাখুন।"
+        ],
+        howToApply: [
+          "৫ জানুয়ারি ২০২৭ থেকে কেবল অনলাইনে rrbapply.gov.in ওয়েবসাইটে আবেদন করতে হবে।",
+          "আধার দিয়ে প্রাইমারি ডিটেইলস ভেরিফাই করে রেজিস্ট্রেশন ও ফর্ম পূরণ সম্পূর্ণ করুন।",
+          "বিস্তারিত বিজ্ঞপ্তি ও জোনের আপডেটের জন্য rrb.indianrailways.gov.in নিয়মিত দেখুন।"
+        ],
+        applyUrl: "https://www.rrbapply.gov.in",
+        pdfs: [
+          { label: "Official Indicative Notice — Railway CEN 10/2026", size: "306 KB", id: "1oBgxAb2Gggn1PcPLxcsWhQg5H9e90J6P" }
+        ]
+      },
+      {
+        id: "wbpsc-school-si-2027",
+        title: "WBPSC Sub-Inspector of Schools Recruitment 2027 (296 Posts)",
+        bnTitle: "পশ্চিমবঙ্গ পিএসসি স্কুল সাব-ইনস্পেক্টর (School SI) নিয়োগ ২০২৭",
+        org: "Public Service Commission, West Bengal (WBPSC)",
+        advt: "Advertisement No. 09/2026",
+        type: "job",
+        sector: "Teaching",
+        vacancies: "296 Posts (UR, SC-63, ST-18, OBC-22, PwBD-14, EWS-29)",
+        qualification: "2nd Class Hons / Master's + B.Ed",
+        ageLimit: "Max 41 Years (as on 01.01.2026)",
+        startDate: "08 Jan 2027",
+        lastDate: "28 Jan 2027 (3:00 PM)",
+        fee: "₹0 — Exempted for ALL Categories (কোনো ফি নেই)",
+        salary: "Level-14 (₹39,900 – ₹1,02,800) as per WBS (ROPA) 2019",
+        selection: "Written Exam (Part-I, 1/4th Negative) → Personality Test (Part-II)",
+        desc: "স্কুল শিক্ষা দপ্তরের অধীনে ২৯৬টি সাব-ইনস্পেক্টর অফ স্কুলস (Level-14) পদে নিয়োগ — সকল শ্রেণির প্রার্থীদের জন্য সম্পূর্ণ ফ্রি আবেদন, সিলেবাসসহ ৯ পাতার অফিশিয়াল PDF।",
+        eligibilityPoints: [
+          "স্বীকৃত বিশ্ববিদ্যালয় থেকে অন্তত Second Class Honours বা Second Class Master's ডিগ্রি এবং B.Ed (বা সমতুল্য টিচিং ডিগ্রি) আবশ্যিক।",
+          "বাংলা (অথবা নেপালি মাতৃভাষীদের জন্য নেপালি) পড়তে, লিখতে ও বলতে জানতে হবে — পার্সোনালিটি টেস্টে ভাষা যাচাই হবে।",
+          "বেতন স্কেল: Level-14 (₹৩৯,৯০০ – ₹১,০২,৮০০), WBS (ROPA) Rules, 2019 অনুযায়ী।",
+          "বয়সসীমা (০১.০১.২০২৬ অনুযায়ী): সাধারণ সর্বোচ্চ ৪১ বছর, WB OBC ৪৪ বছর, WB SC/ST ৪৬ বছর, PwBD ৪৫ বছর।",
+          "MCQ লিখিত পরীক্ষায় প্রতিটি ভুল উত্তরে ১/৪ নম্বর নেগেটিভ মার্কিং থাকবে। ন্যূনতম কোয়ালিফাইং মার্কস: UR/EWS ৪০%, OBC ৩৮%, SC ৩৫%, ST/PwBD ৩০%।"
+        ],
+        howToApply: [
+          "৮ জানুয়ারি থেকে ২৮ জানুয়ারি ২০২৭-এর মধ্যে psc.wb.gov.in ওয়েবসাইটে অনলাইনে আবেদন করুন।",
+          "সকল ক্যাটাগরির জন্য আবেদন ফি সম্পূর্ণ মকুব (₹০)।",
+          "ফর্মে যেকোনো একটি মূল Photo ID (মাধ্যমিক সার্টিফিকেট/পাসপোর্ট/প্যান/ভোটার/DL) নম্বর দেবেন এবং পরীক্ষার দিন সেটি সঙ্গে আনবেন।"
+        ],
+        applyUrl: "https://psc.wb.gov.in",
+        pdfs: [
+          { label: "WBPSC Official Advt. No. 09/2026 & Syllabus (9 Pages)", size: "749 KB", id: "1g7GILzjMiOWbivGvg71sfME2CzMxKIrI" }
+        ]
+      },
+      {
+        id: "rrc-ser-apprentice-27",
+        title: "RRC South Eastern Railway (SER) Act Apprentice 2026-27 (3,565 Posts)",
+        bnTitle: "দক্ষিণ-পূর্ব রেলে ৩,৫৬৫টি অ্যাক্ট অ্যাপ্রেন্টিস নিয়োগ ২০২৬-২৭",
+        org: "Railway Recruitment Cell, South Eastern Railway (Garden Reach, Kolkata)",
+        advt: "Notice No. SER/P-HQ/RRC/PERS/ACT APPRENTICES/2026-27",
+        type: "job",
+        sector: "Railway & Bank",
+        vacancies: "3,565 Act Apprentice Posts",
+        qualification: "10th Pass (50% Aggregate) + ITI (NCVT / SCVT)",
+        ageLimit: "15–24 Years (as on 01.01.2027)",
+        startDate: "30 Dec 2026 (Active)",
+        lastDate: "29 Jan 2027 (23:59 hrs)",
+        fee: "₹100 (Gen/OBC) | ₹0 (SC / ST / PwD / Women)",
+        salary: "Monthly Apprentice Stipend (as per Railway Rules)",
+        selection: "Direct Merit List (10th Aggregate Marks) → DV & Medical",
+        desc: "খড়্গপুর, আদ্রা, চক্রধরপুর, রাঁচি ও শালিমার ডিভিশনে কোনো লিখিত পরীক্ষা ছাড়াই মাধ্যমিকের নম্বরের ভিত্তিতে ৩,৫৬৫ জন অ্যাপ্রেন্টিস নিয়োগ — ১২ পাতার সম্পূর্ণ বিজ্ঞপ্তি PDF।",
+        eligibilityPoints: [
+          "স্বীকৃত বোর্ড থেকে অন্তত ৫০% গড় নম্বরসহ মাধ্যমিক (10th) উত্তীর্ণ (অতিরিক্ত বিষয় বাদে) এবং সংশ্লিষ্ট ট্রেডে NCVT/SCVT ITI পাশ সার্টিফিকেট।",
+          "বয়সসীমা (০১.০১.২০২৭ অনুযায়ী): ১৫ থেকে ২৪ বছর (SC/ST +৫ বছর, OBC +৩ বছর, PwD +১০ বছর ছাড়)।",
+          "আবেদন ফি: ₹১০০ (নন-রিফান্ডেবল); SC, ST, PwD এবং সকল মহিলা প্রার্থীদের জন্য কোনো ফি লাগবে না।",
+          "নির্বাচন পদ্ধতি: কোনো লিখিত পরীক্ষা নেই — মাধ্যমিকের মোট শতাংশের ভিত্তিতে ট্রেড-ভিত্তিক মেধাতালিকা তৈরি করে ১.৫ গুণ প্রার্থীকে ডকুমেন্ট ভেরিফিকেশনে ডাকা হবে।"
+        ],
+        howToApply: [
+          "সরাসরি rrcser.co.in ওয়েবসাইটে গিয়ে অনলাইনে ফর্ম পূরণ করুন (অফলাইন আবেদন গ্রাহ্য নয়)।",
+          "UPI / Debit Card / Credit Card / Net Banking-এর মাধ্যমে আবেদন ফি (প্রযোজ্য হলে) জমা দিন।",
+          "২৯ জানুয়ারি ২০২৭ (রাত ১১:৫৯)-এর আগে সাবমিট করে প্রিন্টআউট ও Annexure-II মেডিক্যাল ফরম্যাট সেভ রাখুন।"
+        ],
+        applyUrl: "https://www.rrcser.co.in",
+        pdfs: [
+          { label: "RRC SER Official Notification 2026-27 (12 Pages)", size: "3.9 MB", id: "14GbEWtkL1MkqUiJ-81aQobqNHGG57uyN" }
+        ]
+      },
+      {
+        id: "wbp-efr-rifleman-2027",
+        title: "WB Police EFR Rifleman Recruitment 2026-27 (985 Posts)",
+        bnTitle: "পশ্চিমবঙ্গ পুলিশ EFR রাইফেলম্যান নিয়োগ ২০২৭ (৯৮৫ শূন্যপদ)",
+        org: "West Bengal Police Recruitment Board (WBPRB)",
+        advt: "Notice No. WBPRB/NOTICE-2026/37 (EFR_WBP_26) Dated 30.12.2026",
+        type: "job",
+        sector: "WB Govt",
+        vacancies: "985 Rifleman Posts (Male — Gorkha & Jharua)",
+        qualification: "Madhyamik (10th Pass) + Bengali",
+        ageLimit: "18–35 Years (as on 01.01.2026)",
+        startDate: "10 Jan 2027 (00:01 hrs)",
+        lastDate: "31 Jan 2027 (23:59 hrs)",
+        fee: "As per WBPRB Information to Applicants",
+        salary: "WB Police EFR Rifleman Pay Scale",
+        selection: "As per WBPRB Notice 33 & Information to Applicants",
+        desc: "ইস্টার্ন ফ্রন্টিয়ার রাইফেলস (EFR) ব্যাটালিয়নে গোর্খা এবং ঝাড়ুয়া (মেচ, কাছারি ও রাভা) সম্প্রদায়ের পুরুষ প্রার্থীদের জন্য ৯৮৫টি রাইফেলম্যান পদে নিয়োগ।",
+        eligibilityPoints: [
+          "কেবল গোর্খা ও ঝাড়ুয়া (Meches, Kacharis, Rabhas) সম্প্রদায়ের ভারতীয় পুরুষ প্রার্থীরাই আবেদনযোগ্য।",
+          "শিক্ষাগত যোগ্যতা: WBBSE বা সমতুল্য বোর্ড থেকে মাধ্যমিক (10th) উত্তীর্ণ।",
+          "বয়সসীমা (০১.০১.২০২৬ অনুযায়ী): ১৮–৩৫ বছর (SC/ST +৫ বছর, OBC +৩ বছর, Ex-servicemen সর্বোচ্চ ৪৫ বছর)।",
+          "অতিরিক্ত পছন্দনীয় যোগ্যতা: NCC A/B/C সার্টিফিকেট, বেসিক কম্পিউটার জ্ঞান বা বৈধ LMV/HMV ড্রাইভিং লাইসেন্স।",
+          "OBC প্রার্থীদের ০১.০৪.২০২৬ বা তার পরে ইস্যু করা সার্টিফিকেট আপলোড করতে হবে (পুরোনো OBC-A/OBC-B সার্টিফিকেট বাতিল বলে গণ্য হবে)।"
+        ],
+        howToApply: [
+          "১০ জানুয়ারি ২০২৭ (00:01 hrs) থেকে ৩১ জানুয়ারি ২০২৭ (23:59 hrs)-এর মধ্যে prb.wb.gov.in ওয়েবসাইটে আবেদন করুন।",
+          "বৈধ কমিউনিটি/কাস্ট/EWS সার্টিফিকেট এবং সমস্ত নথি আবেদনের সময়েই আপলোড করতে হবে।"
+        ],
+        applyUrl: "https://prb.wb.gov.in",
+        pdfs: [
+          { label: "WBPRB Notice 37 — EFR Rifleman 2026 (985 Posts)", size: "432 KB", id: "1DO7x7jYelQ2kN_1qP5v2k7S4BEkEVQi3" }
+        ]
+      },
+      {
+        id: "cmoh-murshidabad-2027",
+        title: "CMOH Murshidabad (NHM) Pharmacist, MO & Health Staff (131 Posts)",
+        bnTitle: "মুর্শিদাবাদ স্বাস্থ্য দপ্তরে ১৩১টি ফার্মাসিস্ট ও মেডিক্যাল অফিসার নিয়োগ",
+        org: "Office of the CMOH & DH&FWS, Murshidabad (WB Health)",
+        advt: "No. HFW-45025(99)/906/2026-MSD-CMOH/13333",
+        type: "job",
+        sector: "Health",
+        vacancies: "131 Contractual Posts under NHM",
+        qualification: "D.Pharm / AYUSH / MBBS / Degree (Post-wise)",
+        ageLimit: "18–40 Yrs (MBBS up to 62 Yrs)",
+        startDate: "30 Dec 2026 (Active)",
+        lastDate: "22 Jan 2027 (Reg: 20 Jan Midnight)",
+        fee: "Check Official Notice PDF",
+        salary: "₹22,000 – ₹60,000 / month (NHM Contractual)",
+        selection: "Academic Score / Verification & Interview",
+        desc: "মুর্শিদাবাদ জেলা স্বাস্থ্য ও পরিবার কল্যাণ সমিতির (NHM) অধীনে বিভিন্ন চুক্তিভিত্তিক পদে অনলাইন নিয়োগ — ৯ পাতার বিস্তারিত অফিশিয়াল নোটিশ PDF।",
+        eligibilityPoints: [
+          "অনলাইন রেজিস্ট্রেশনের শেষ তারিখ: ২০ জানুয়ারি ২০২৭ (রাত ১২টা) এবং ফাইনাল সাবমিশন: ২২ জানুয়ারি ২০২৭ (রাত ১২টা)।",
+          "পোস্ট অনুযায়ী শিক্ষাগত যোগ্যতা বিজ্ঞপ্তি প্রকাশের তারিখের আগেই অর্জিত হতে হবে।",
+          "স্থায়ী বাসিন্দার প্রমাণপত্র হিসেবে SDO ইস্যু করা Domicile Certificate জমা দিতে হবে।",
+          "একই পদের জন্য একাধিকবার আবেদন করলে আবেদন বাতিল হয়ে যাবে। প্রাথমিক চুক্তি ৩১ মার্চ ২০২৭ পর্যন্ত (পারফরম্যান্সের ভিত্তিতে বাড়ানো হবে)।"
+        ],
+        howToApply: [
+          "wbhealth.gov.in ওয়েবসাইটের বামদিকে E-Governance → Online Recruitment-এ ক্লিক করুন।",
+          "প্রথম ধাপে 'Continue Registration' সম্পন্ন করে রেজিস্ট্রেশন নম্বর সংরক্ষণ করুন।",
+          "দ্বিতীয় ধাপে 'Continue after Registration' দিয়ে ছবি, স্বাক্ষর ও তথ্য আপলোড করে প্রিন্টআউট রেখে দিন।"
+        ],
+        applyUrl: "https://www.wbhealth.gov.in",
+        pdfs: [
+          { label: "CMOH Murshidabad NHM Official Notice (9 Pages)", size: "3.4 MB", id: "1uiw61OazlcDMhZIQHHXrYYOBnqaITumn" }
+        ]
+      },
+      {
+        id: "rrb-ntpc-ug-admit-27",
+        title: "RRB NTPC Undergraduate (10+2) CBT-I Tentative Schedule 2027",
+        bnTitle: "রেলওয়ে RRB NTPC (উচ্চ মাধ্যমিক স্তর) CBT-I পরীক্ষার সূচি নোটিশ",
+        org: "Railway Recruitment Boards (RRBs), Ministry of Railways",
+        advt: "CEN No. 07/2026 (Dated 30.11.2026)",
+        type: "admit",
+        sector: "Railway & Bank",
+        vacancies: "NTPC Under Graduate (10+2) Posts",
+        qualification: "12th Pass (Registered Candidates)",
+        ageLimit: "As per CEN 07/2026",
+        startDate: "CBT-I: 1st Week of January 2027 (Tentative)",
+        lastDate: "Check Regional RRB Portal",
+        fee: "Already Applied",
+        salary: "Level-2 & Level-3 (7th CPC)",
+        selection: "CBT-I → CBT-II → Skill/Typing Test → DV",
+        desc: "CEN No. 07/2026 (NTPC Under Graduate) প্রথম পর্যায়ের CBT-I পরীক্ষা ২০২৭ সালের জানুয়ারির প্রথম সপ্তাহে শুরুর সম্ভাব্য অফিশিয়াল নোটিশ।",
+        eligibilityPoints: [
+          "১ম পর্যায়ের কম্পিউটার ভিত্তিক পরীক্ষা (CBT-I) জানুয়ারি ২০২৭-এর ১ম সপ্তাহে শুরু হওয়ার সম্ভাবনা।",
+          "চূড়ান্ত পরীক্ষার তারিখ ও ই-কল লেটার (Admit Card) কেবল আঞ্চলিক RRB-এর অফিশিয়াল ওয়েবসাইটে প্রকাশিত হবে।",
+          "অ্যাডমিট কার্ড ডাউনলোড করে পরীক্ষা কেন্দ্রে আসল ফটো আইডি কার্ড (Aadhaar / PAN / Voter ID) নিয়ে যাবেন।"
+        ],
+        howToApply: [
+          "rrb.indianrailways.gov.in বা আপনার জোনের RRB ওয়েবসাইটে যান।",
+          "CEN No. 07/2026 CBT-I City Intimation / E-Call Letter লিংকে Registration No ও জন্মতারিখ দিয়ে লগইন করুন।"
+        ],
+        applyUrl: "https://rrb.indianrailways.gov.in",
+        pdfs: [
+          { label: "RRB CEN 07/2026 CBT-I Official Indicative Notice", size: "694 KB", id: "1ghcv5YWO1kAlZnd6KTzxJm5LKas7-P3O" }
+        ]
+      },
+      {
+        id: "kalimpong-asha-2027",
+        title: "SDO Kalimpong Sadar ASHA Worker Recruitment 2027 (20 Posts)",
+        bnTitle: "কালিম্পং সদর মহকুমায় ২০টি আশা কর্মী (ASHA) নিয়োগ ও ফর্ম ২০২৭",
+        org: "Office of the Sub-Divisional Officer, Kalimpong Sadar (WB Govt)",
+        advt: "Memo No. 02/SDO/ASHA/SEC (Dated 28.12.2026)",
+        type: "job",
+        sector: "Health",
+        vacancies: "20 ASHA Posts (Kalimpong-I, II & Gorubathan)",
+        qualification: "Madhyamik Appeared / Passed",
+        ageLimit: "30–40 Yrs (SC/ST: 22–40 Yrs as on 28.12.2026)",
+        startDate: "28 Dec 2026 (Active)",
+        lastDate: "27 Jan 2027 (4:00 PM)",
+        fee: "No Application Fee (অফলাইন ফর্ম)",
+        salary: "WB Govt ASHA Honorarium + Incentives",
+        selection: "Madhyamik Marks & Interview",
+        desc: "কালিম্পং-১, কালিম্পং-২ (পেডং/লাভা) এবং গরুবাথান ব্লকের ২০টি গ্রামে আশা কর্মী নিয়োগ — অফিশিয়াল নোটিশ ও প্রিন্টযোগ্য আবেদনপত্র (Annexure-A) PDF দুটোই যুক্ত আছে।",
+        eligibilityPoints: [
+          "প্রার্থীকে বিবাহিতা, বিধবা অথবা বিবাহবিচ্ছিন্না মহিলা হতে হবে এবং যে গ্রামের শূন্যপদে আবেদন করবেন সেই গ্রামের স্থায়ী বাসিন্দা হতে হবে।",
+          "বয়সসীমা (২৮.১২.২০২৬ অনুযায়ী): ৩০ থেকে ৪০ বছর (SC ও ST প্রার্থীদের ক্ষেত্রে সর্বনিম্ন বয়স ২২ বছর)।",
+          "শিক্ষাগত যোগ্যতা: মাধ্যমিক পরীক্ষা দিয়েছেন (Appeared) বা উত্তীর্ণ — কেবল মাধ্যমিকের নম্বরই মেধাতালিকায় গণ্য হবে।",
+          "সঙ্গে লাগবে: বয়সের প্রমাণ, EPIC/রেশন কার্ড ও BDO রেসিডেন্সিয়াল সার্টিফিকেট, মাধ্যমিক মার্কশিট, ২ কপি পাসপোর্ট ছবি এবং ₹৫ ডাকটিকিটসহ খাম।"
+        ],
+        howToApply: [
+          "নিচ থেকে 'Application Form (Annexure-A)' PDF ডাউনলোড করে A4 কাগজের একপিঠে প্রিন্ট করুন।",
+          "নীল বা কালো বল পেনে ফর্ম পূরণ করে সমস্ত স্ব-প্রত্যয়িত নথি ও খাম সংযুক্ত করুন।",
+          "২৭ জানুয়ারি ২০২৭ বিকেল ৪টার মধ্যে সংশ্লিষ্ট Block Development Officer (BDO) অফিসে জমা দিন।"
+        ],
+        applyUrl: "https://kalimpong.gov.in",
+        pdfs: [
+          { label: "SDO Kalimpong Official Notification & Village List", size: "2.3 MB", id: "1B3iN9jwLTKaYRmk6trvSAvHOa9s52CR_" },
+          { label: "Printable Application Form (Annexure-A)", size: "537 KB", id: "1pZj8YpndXxI_cXJeQ4IDIVLWcA3fnWiF" }
+        ]
+      },
+      {
+        id: "ecl-driver-2027",
+        title: "Eastern Coalfields Limited (ECL) Driver Trainee Recruitment (22 Posts)",
+        bnTitle: "ইস্টার্ন কোলফিল্ডস লিমিটেডে (ECL) ২২টি ড্রাইভার (ট্রেনি) নিয়োগ",
+        org: "Eastern Coalfields Limited (Sanctoria, Paschim Bardhaman)",
+        advt: "Ref. No. ECL/CMD/C-6/Rectt./Driver(T)/26/743 (Dated 24.12.2026)",
+        type: "job",
+        sector: "Central",
+        vacancies: "22 Posts (UR-17, SC-3, ST-2 • Internal Staff)",
+        qualification: "Class VIII Pass + Valid HMV Driving License",
+        ageLimit: "As per ECL Cadre Scheme",
+        startDate: "24 Dec 2026 (Active)",
+        lastDate: "15 Jan 2027",
+        fee: "No Fee (Internal Departmental)",
+        salary: "Category-II Non-Executive Coal Wage Scale",
+        selection: "Driving Trade Test & Service Verification",
+        desc: "পশ্চিম বর্ধমানের স্যান্কটোরিয়া হেডকোয়ার্টারে ECL-এর স্থায়ী নন-এক্সিকিউটিভ কর্মীদের জন্য ২২টি ড্রাইভার (ট্রেনি) ক্যাটাগরি-২ পদের অভ্যন্তরীণ বিজ্ঞপ্তি।",
+        eligibilityPoints: [
+          "কেবল ECL-এর স্থায়ী নন-এক্সিকিউটিভ কর্মীরাই (ট্রেনি ব্যতীত) এই অভ্যন্তরীণ নিয়োগে আবেদন করতে পারবেন।",
+          "শূন্যপদ বিভাজন: মোট ২২টি পদ (UR ১৭, SC ৩, ST ২)।",
+          "যোগ্যতা: সরকারি স্বীকৃত স্কুল থেকে অষ্টম শ্রেণি (Class VIII) পাশ সার্টিফিকেট/মার্কশিট (TC গ্রহণযোগ্য নয়) এবং বৈধ Heavy Vehicle ড্রাইভিং লাইসেন্স।",
+          "গত ৩ বছরের (২০২৩-২৪, ২০২৪-২৫ ও ২০২৫-২৬) ACR রেটিং অন্তত 'GOOD' থাকতে হবে।"
+        ],
+        howToApply: [
+          "অফিশিয়াল নোটিশ PDF-এর সাথে দেওয়া নির্ধারিত ফরম্যাটে আবেদনপত্র পূরণ করুন।",
+          "Class VIII মার্কশিট, HMV লাইসেন্স, কোম্পানির ID কার্ড ও কাস্ট সার্টিফিকেটের স্ব-প্রত্যয়িত কপি সংযুক্ত করুন।",
+          "নিজস্ব GM/HOD বা ইউনিট/এরিয়া HR অফিসের মাধ্যমে ১৫ জানুয়ারি ২০২৭-এর মধ্যে জমা দিন।"
+        ],
+        applyUrl: "https://www.easterncoalfields.in",
+        pdfs: [
+          { label: "ECL Official Internal Notification & Form PDF", size: "4.0 MB", id: "196CIir-VIhBsXqrDU4xKsdxsKLenzaHl" }
+        ]
+      }
+    ];
 
     var TYPE_META = {
       job:      { label: "🔥 Latest Job",  grad: "linear-gradient(135deg,#1e3a8a,#2563eb)", acc: "#1e3a8a", soft: "#dbeafe" },
@@ -1729,54 +2213,80 @@
       var list = JOB_NOTICES.filter(function (n) {
         var okT = (activeType === "all" || n.type === activeType);
         var okS = (activeSector === "all" || n.sector === activeSector);
-        var hay = (n.title + " " + n.org + " " + n.sector + " " + (n.qualification || "") + " " + (n.desc || "")).toLowerCase();
+        var hay = (n.title + " " + (n.bnTitle || "") + " " + n.org + " " + (n.advt || "") + " " + n.sector + " " + (n.qualification || "") + " " + (n.desc || "")).toLowerCase();
         var okQ = (!q || hay.indexOf(q) !== -1);
         return okT && okS && okQ;
       });
 
-      $("stNotices").textContent = JOB_NOTICES.length ? String(JOB_NOTICES.length) : "Ready";
-      $("noticeBadge").textContent = JOB_NOTICES.length ? ("Showing " + list.length + " of " + JOB_NOTICES.length) : "Ready for Updates";
+      var totalPdfs = 0;
+      for (var p = 0; p < JOB_NOTICES.length; p++) totalPdfs += (JOB_NOTICES[p].pdfs ? JOB_NOTICES[p].pdfs.length : 0);
+      $("stNotices").textContent = "0" + JOB_NOTICES.length;
+      $("noticeBadge").textContent = "Showing " + list.length + " of " + JOB_NOTICES.length + " Updates (" + totalPdfs + " PDFs Live)";
 
       if (!list.length) {
-        var msg = JOB_NOTICES.length
-          ? "এই ফিল্টার বা সার্চে কোনো বিজ্ঞপ্তি পাওয়া যায়নি। অন্য বিভাগ চেষ্টা করুন।"
-          : "নতুন সরকারি চাকরির বিজ্ঞপ্তি, অ্যাডমিট কার্ড এবং রেজাল্ট এখানে খুব শীঘ্রই যুক্ত করা হবে। ততক্ষণ নিচের অফিশিয়াল সরকারি পোর্টালগুলো ভিজিট করুন অথবা বয়স যোগ্যতা যাচাই করুন।";
         $("noticeArea").innerHTML =
           '<div class="board-ready">'
-          + '<div style="font-size:2.5rem;">📢</div>'
-          + '<h3>' + (JOB_NOTICES.length ? "No Matching Notices Found" : "Govt Job &amp; Exam Notice Board — Ready") + '</h3>'
-          + '<p class="bn">' + msg + '</p>'
+          + '<div style="font-size:2.5rem;">🔎</div>'
+          + '<h3>No Matching Notices Found</h3>'
+          + '<p class="bn">এই ফিল্টার বা সার্চে এখনো কোনো বিজ্ঞপ্তি নেই। "All Updates" বা অন্য বিভাগ বেছে নিয়ে সব চাকরির খবর দেখুন।</p>'
           + '<div class="quick-cat-row">'
-          + '<a class="j-btn" href="#official">🏛️ Open 10 Official Portals</a>'
-          + '<button type="button" class="j-sec" id="inlineAgeBtn">🧮 Age Eligibility Checker</button>'
-          + '<a class="j-sec" style="text-decoration:none;" href="https://notes.aimix.in" target="_blank" rel="noopener">📚 Free GK &amp; Notes</a>'
+          + '<button type="button" class="j-btn" id="resetJobFilt">Show All ' + JOB_NOTICES.length + ' Updates</button>'
+          + '<a class="j-sec" style="text-decoration:none;" href="#official">🏛️ Official Portals</a>'
           + '</div></div>';
-        var iab = $("inlineAgeBtn");
-        if (iab) iab.onclick = openAgeChecker;
+        var rf = $("resetJobFilt");
+        if (rf) rf.onclick = function () {
+          activeType = "all"; activeSector = "all"; $("jobSearch").value = "";
+          var tb = $("typeBar").querySelectorAll(".fpill");
+          for (var i = 0; i < tb.length; i++) tb[i].classList.toggle("active", tb[i].getAttribute("data-type") === "all");
+          var sb = $("sectorBar").querySelectorAll(".gpill");
+          for (var j = 0; j < sb.length; j++) sb[j].classList.toggle("active", sb[j].getAttribute("data-sec") === "all");
+          renderNotices();
+        };
         return;
       }
 
       $("noticeArea").innerHTML = '<div class="notice-grid">' + list.map(function (n) {
         var tm = TYPE_META[n.type] || TYPE_META.job;
+        var pdfs = n.pdfs || [];
+        var pdfBtnHtml = "";
+        if (pdfs.length === 1) {
+          var u = driveUrls(pdfs[0].id);
+          pdfBtnHtml = '<a class="n-pdf-btn" href="' + esc(u.download) + '" target="_blank" rel="noopener">⬇ Notice PDF</a>';
+        } else if (pdfs.length > 1) {
+          pdfBtnHtml = '<button type="button" class="n-pdf-btn" data-det="' + esc(n.id) + '">📄 ' + pdfs.length + ' PDFs</button>';
+        } else {
+          pdfBtnHtml = '<button type="button" class="n-pdf-btn" data-det="' + esc(n.id) + '">📄 Details</button>';
+        }
+
         return '<article class="notice-card" style="--c-grad:' + tm.grad + ';--c-acc:' + tm.acc + ';--c-soft:' + tm.soft + '">'
           + '<div class="stripe"></div>'
           + '<div class="n-body"><div>'
           + '<div class="n-top">'
           + '<span class="n-badge">' + tm.label + ' &bull; ' + esc(n.sector) + '</span>'
-          + (n.lastDate ? '<span class="n-date">' + esc(n.lastDate) + '</span>' : '')
+          + '<span class="n-date">Last: ' + esc(n.lastDate) + '</span>'
           + '</div>'
-          + '<h3 class="bn">' + esc(n.title) + '</h3>'
+          + '<h3 class="bn">' + esc(n.bnTitle || n.title) + '</h3>'
           + '<div class="n-org">' + esc(n.org) + '</div>'
+          + (n.advt ? '<div class="n-advt">' + esc(n.advt) + '</div>' : '')
           + '<p class="n-desc bn">' + esc(n.desc || "") + '</p>'
-          + '<div class="n-meta-row">'
-          + (n.qualification ? '<span class="n-pill">🎓 ' + esc(n.qualification) + '</span>' : '')
-          + (n.vacancies ? '<span class="n-pill">👥 ' + esc(n.vacancies) + '</span>' : '')
+          + '<div class="n-hl-row">'
+          + '<div><span>Vacancies</span><strong>' + esc(n.vacancies) + '</strong></div>'
+          + '<div><span>Qualification</span><strong>' + esc(n.qualification) + '</strong></div>'
+          + '<div><span>Age Limit</span><strong>' + esc(n.ageLimit) + '</strong></div>'
+          + '<div><span>Start Date</span><strong>' + esc(n.startDate) + '</strong></div>'
           + '</div></div>'
           + '<div class="n-acts">'
-          + '<a class="n-btn" href="' + esc(n.applyUrl || n.noticeUrl || "#official") + '" target="_blank" rel="noopener">Official Link &rarr;</a>'
-          + (n.noticeUrl ? '<a class="n-out" href="' + esc(n.noticeUrl) + '" target="_blank" rel="noopener">Notice PDF</a>' : '')
+          + '<button type="button" class="n-btn-det" data-det="' + esc(n.id) + '">📋 Full Details &rarr;</button>'
+          + pdfBtnHtml
           + '</div></div></article>';
       }).join("") + '</div>';
+
+      var detBtns = $("noticeArea").querySelectorAll("[data-det]");
+      for (var d = 0; d < detBtns.length; d++) {
+        (function (btn) {
+          btn.onclick = function () { openJobDetail(btn.getAttribute("data-det")); };
+        })(detBtns[d]);
+      }
     }
 
     /* Filter bindings */
@@ -1833,6 +2343,78 @@
     modal.onclick = function (e) { if (e.target === modal) closeModal(); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
+    /* ---------- Rich Full-Details Modal with Multi-PDF Download & Preview ---------- */
+    function openJobDetail(jobId) {
+      var n = JOB_NOTICES.filter(function (x) { return x.id === jobId; })[0];
+      if (!n) return;
+      var tm = TYPE_META[n.type] || TYPE_META.job;
+
+      mHead.style.setProperty("--m-grad", tm.grad);
+      mTitle.textContent = n.title;
+      mSub.textContent = (n.bnTitle || "") + " • " + n.org;
+
+      var eligHtml = (n.eligibilityPoints || []).map(function (pt) {
+        return '<li class="bn">' + esc(pt) + '</li>';
+      }).join("");
+      var stepsHtml = (n.howToApply || []).map(function (st) {
+        return '<li class="bn">' + esc(st) + '</li>';
+      }).join("");
+
+      var pdfs = n.pdfs || [];
+      var pdfBlockHtml = "";
+      if (pdfs.length) {
+        var rowsHtml = pdfs.map(function (pf) {
+          var u = driveUrls(pf.id);
+          return '<div class="pdf-row">'
+            + '<div class="pdf-row-title">📄 ' + esc(pf.label) + (pf.size ? '<small>Official PDF &bull; ' + esc(pf.size) + '</small>' : '') + '</div>'
+            + '<div class="pdf-row-acts">'
+            + '<a class="j-btn" style="padding:7px 13px;font-size:0.82rem;background:linear-gradient(135deg,#059669,#10b981);" href="' + esc(u.download) + '" target="_blank" rel="noopener">⬇ Download</a>'
+            + '<a class="j-sec" style="padding:7px 12px;font-size:0.82rem;text-decoration:none;" href="' + esc(u.preview) + '" target="_blank" rel="noopener">👁 Preview</a>'
+            + '</div></div>';
+        }).join("");
+        pdfBlockHtml = '<div class="pdf-list-box"><h4>📂 Official Notice &amp; Form PDFs (Direct Download)</h4>' + rowsHtml + '</div>';
+      }
+
+      mBody.innerHTML =
+        '<div class="det-meta-grid">'
+        + '<div class="det-box"><small>Total Posts</small><strong>' + esc(n.vacancies.split("(")[0].trim()) + '</strong></div>'
+        + '<div class="det-box"><small>Apply Starts</small><strong>' + esc(n.startDate) + '</strong></div>'
+        + '<div class="det-box"><small>Last Date</small><strong style="color:#be123c;">' + esc(n.lastDate) + '</strong></div>'
+        + '<div class="det-box"><small>Sector</small><strong>' + esc(n.sector) + '</strong></div>'
+        + '</div>'
+        + pdfBlockHtml
+        + '<table class="det-tbl"><tbody>'
+        + '<tr><th>Organization / Board</th><td>' + esc(n.org) + '</td></tr>'
+        + '<tr><th>Notification / Advt. No.</th><td><strong>' + esc(n.advt || "Official Notice") + '</strong></td></tr>'
+        + '<tr><th>Vacancy Breakdown</th><td>' + esc(n.vacancies) + '</td></tr>'
+        + '<tr><th>Qualification</th><td>' + esc(n.qualification) + '</td></tr>'
+        + '<tr><th>Age Limit</th><td>' + esc(n.ageLimit) + '</td></tr>'
+        + '<tr><th>Application Fee</th><td>' + esc(n.fee || "Check Official Notice") + '</td></tr>'
+        + '<tr><th>Salary / Pay Scale</th><td>' + esc(n.salary || "As per Govt Rules") + '</td></tr>'
+        + '<tr><th>Selection Process</th><td>' + esc(n.selection || "As per Notification") + '</td></tr>'
+        + '</tbody></table>'
+        + (eligHtml ? '<div class="det-sec"><h4>📌 গুরুত্বপূর্ণ যোগ্যতা ও শর্তাবলী</h4><ul>' + eligHtml + '</ul></div>' : '')
+        + (stepsHtml ? '<div class="det-sec"><h4>📝 আবেদন করার নিয়ম (How to Apply)</h4><ol>' + stepsHtml + '</ol></div>' : '')
+        + '<div class="det-acts">'
+        + '<a class="j-btn" href="' + esc(n.applyUrl) + '" target="_blank" rel="noopener">🌐 Official Website / Apply &rarr;</a>'
+        + '<button type="button" class="j-sec" id="mdTrackBtn">📋 Add to My Exams</button>'
+        + '</div>';
+
+      $("mdTrackBtn").onclick = function () {
+        var exists = tracked.some(function (t) { return t.name === n.title; });
+        if (!exists) {
+          tracked.unshift({ id: Date.now(), name: n.title, date: "", roll: "", stat: "Planning / Applied" });
+          saveStore("aimix-jobs-tracker", tracked);
+          updateTrBadge();
+        }
+        $("mdTrackBtn").textContent = "✅ Saved in My Exams!";
+      };
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      try { history.replaceState(null, "", "#" + n.id); } catch (e) {}
+    }
+
     /* ---------- Tool 1: Govt Exam Age Eligibility Checker ---------- */
     function openAgeChecker() {
       mHead.style.setProperty("--m-grad", "linear-gradient(135deg,#1e3a8a,#2563eb)");
@@ -1842,18 +2424,18 @@
       mBody.innerHTML =
         '<div class="form-grid">'
         + '<div class="field"><label>Date of Birth <span class="bn">(জন্মতারিখ)</span></label><input type="date" id="agDob" class="inp" value="1999-05-15" /></div>'
-        + '<div class="field"><label>Cut-off Date <span class="bn">(বিজ্ঞপ্তির তারিখ, যেমন ১ জানুয়ারি)</span></label><input type="date" id="agCut" class="inp" value="2027-01-01" /></div>'
+        + '<div class="field"><label>Cut-off Date <span class="bn">(বিজ্ঞপ্তির তারিখ, যেমন ১ জানুয়ারি)</span></label><input type="date" id="agCut" class="inp" value="2026-01-01" /></div>'
         + '</div>'
         + '<div class="form-grid-3">'
         + '<div class="field"><label>Min Age (General)</label><input type="number" id="agMin" class="inp" value="18" /></div>'
-        + '<div class="field"><label>Max Age (General)</label><input type="number" id="agMax" class="inp" value="40" /></div>'
-        + '<div class="field"><label>Category Relaxation</label><select id="agCat" class="inp"><option value="0">General / UR (+0 yrs)</option><option value="3">OBC-A / OBC-B (+3 yrs)</option><option value="5">SC / ST (+5 yrs)</option><option value="10">PwBD (+10 yrs)</option></select></div>'
+        + '<div class="field"><label>Max Age (General)</label><input type="number" id="agMax" class="inp" value="35" /></div>'
+        + '<div class="field"><label>Category Relaxation</label><select id="agCat" class="inp"><option value="0">General / UR (+0 yrs)</option><option value="3">OBC (+3 yrs)</option><option value="5">SC / ST (+5 yrs)</option><option value="10">PwBD (+10 yrs)</option></select></div>'
         + '</div>'
         + '<div style="display:flex;flex-wrap:wrap;gap:8px;" id="agPresets">'
-        + '<button type="button" class="j-sec" data-min="18" data-max="40">WB Govt (18–40)</button>'
-        + '<button type="button" class="j-sec" data-min="18" data-max="30">WB Police / SSC (18–30)</button>'
-        + '<button type="button" class="j-sec" data-min="21" data-max="36">WBCS (21–36)</button>'
-        + '<button type="button" class="j-sec" data-min="20" data-max="28">IBPS Clerk (20–28)</button>'
+        + '<button type="button" class="j-sec" data-min="18" data-max="35" data-cut="2026-01-01">WBP Constable (18–35)</button>'
+        + '<button type="button" class="j-sec" data-min="18" data-max="33" data-cut="2027-01-01">RRB Group D (18–33)</button>'
+        + '<button type="button" class="j-sec" data-min="18" data-max="41" data-cut="2026-01-01">WBPSC School SI (Up to 41)</button>'
+        + '<button type="button" class="j-sec" data-min="15" data-max="24" data-cut="2027-01-01">SER Apprentice (15–24)</button>'
         + '</div>'
         + '<div class="res-box" id="agRes"></div>';
 
@@ -1893,6 +2475,8 @@
           b.onclick = function () {
             $("agMin").value = b.getAttribute("data-min");
             $("agMax").value = b.getAttribute("data-max");
+            var ct = b.getAttribute("data-cut");
+            if (ct) $("agCut").value = ct;
             calc();
           };
         })(pbs[i]);
@@ -1915,7 +2499,7 @@
 
       mBody.innerHTML =
         '<div class="form-grid">'
-        + '<div class="field"><label>Exam Name <span class="bn">(পরীক্ষার নাম)</span></label><input type="text" id="trName" class="inp" placeholder="যেমন: WBPSC Clerkship / WB Police" /></div>'
+        + '<div class="field"><label>Exam Name <span class="bn">(পরীক্ষার নাম)</span></label><input type="text" id="trName" class="inp" placeholder="যেমন: WBP Constable / RRB Group D" /></div>'
         + '<div class="field"><label>Exam / Last Date <span class="bn">(তারিখ)</span></label><input type="date" id="trDate" class="inp" /></div>'
         + '<div class="field"><label>Reg / Roll No <span class="bn">(নম্বর - ঐচ্ছিক)</span></label><input type="text" id="trRoll" class="inp" placeholder="যেমন: WB202700123" /></div>'
         + '<div class="field"><label>Status <span class="bn">(অবস্থা)</span></label><select id="trStat" class="inp"><option value="Applied">✅ Applied</option><option value="Admit Out">🎫 Admit Card Out</option><option value="Exam Done">📝 Exam Appeared</option><option value="Result Out">🏆 Result Declared</option></select></div>'
@@ -1992,6 +2576,9 @@
 
     updateTrBadge();
     renderNotices();
+
+    var h = (location.hash || "").replace(/^#/, "");
+    if (h) openJobDetail(h);
   })();
   </script>
 </body>
